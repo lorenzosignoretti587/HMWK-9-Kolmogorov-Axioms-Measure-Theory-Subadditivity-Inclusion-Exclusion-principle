@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Theory: Interpretations and Axioms</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Probability Theory: Axioms and Interpretations</h1>
+
+        <section id="interpretations">
+            <h2>1. Interpretations of Probability and the Axiomatic Approach</h2>
+            <p>Probability has several historical interpretations, each attempting to define what "chance" means. The <strong>axiomatic approach</strong> resolves the conceptual inconsistencies among them by providing a foundational, self-consistent mathematical structure.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Classical Interpretation</h3>
+                    <p>Defined as the ratio of favorable outcomes to the total number of equally likely outcomes. Applicable only to finite sample spaces with symmetry.</p>
+                    $$\text{P}(A) = \frac{\text{Number of favorable cases}}{\text{Total number of possible cases}}$$
+                </div>
+                <div class="card">
+                    <h3>Frequentist Interpretation</h3>
+                    <p>Defined as the limit of the relative frequency of an event in a large number of trials. Requires a potentially infinite series of identical, repeatable experiments.</p>
+                    $$\text{P}(A) = \lim_{n \to \infty} \frac{\text{Frequency of event A}}{n}$$
+                </div>
+                <div class="card">
+                    <h3>Bayesian Interpretation (Subjective)</h3>
+                    <p>Probability is a degree of belief or confidence, which can be updated with new evidence (Bayes' Theorem). Applicable to non-repeatable events (e.g., "The stock market will rise tomorrow").</p>
+                </div>
+                <div class="card">
+                    <h3>Geometric Interpretation</h3>
+                    <p>Applied to continuous sample spaces, often involving length, area, or volume. Probability is defined as the ratio of the measure of a favorable region to the measure of the total region.</p>
+                </div>
+            </div>
+
+            <h3 class="axiomatic-title">The Axiomatic Resolution</h3>
+            <p>The <strong>axiomatic approach</strong>, formalized by Kolmogorov, treats probability strictly as a mathematical function that must satisfy certain rules (Axioms). It separates the mathematical calculation from the philosophical interpretation. All interpretations must yield results consistent with these axioms, effectively unifying them under one rigorous mathematical framework.</p>
+        </section>
+
+        <hr>
+
+        <section id="measure-theory">
+            <h2>2. Probability Theory and Measure Theory</h2>
+            <p>Probability Theory is mathematically built upon <strong>Measure Theory</strong>. The key elements of probability $(\Omega, \mathcal{F}, P)$ map directly to the elements of measure theory:</p>
+            
+            <ul>
+                <li><strong>Sample Space ($\Omega$):</strong> Maps to the <strong>underlying set</strong> $(X)$ being measured. It is the set of all possible outcomes.</li>
+                <li><strong>$\sigma$-Algebra ($\mathcal{F}$):</strong> Maps to the collection of <strong>measurable sets</strong> $(\Sigma)$ or <strong>events</strong>. It is a collection of subsets of $\Omega$ that must satisfy certain closure properties (e.g., closure under complementation and countable union). This structure is essential because not all subsets of $\Omega$ (especially in continuous spaces) can be meaningfully assigned a probability.</li>
+                <li><strong>Probability Measure ($P$):</strong> Maps to the <strong>Measure</strong> $(\mu)$. It is a function that assigns a value (probability, area, volume) to the measurable sets (events) in $\mathcal{F}$, satisfying the axioms below. Since the total measure of the sample space is $1$, it is a specialized measure called a <strong>unit measure</strong> or <strong>finite measure</strong>.</li>
+                <li><strong>Random Variable ($X$):</strong> Maps to a <strong>Measurable Function</strong>. A random variable is a function from the sample space $\Omega$ to the real numbers $(\mathbb{R})$. For it to be useful in probability, it must be "measurable," meaning that the inverse image of any measurable set on $\mathbb{R}$ must result in an event (a set in $\mathcal{F}$) that can be assigned a probability.</li>
+            </ul>
+        </section>
+        
+        <hr>
+
+        <section id="axioms-derivation">
+            <h2>3. Deriving Properties from the Axioms of Probability</h2>
+
+            <h3>The Axioms of Probability (Kolmogorov)</h3>
+            <ol>
+                <li><strong>Non-negativity:</strong> For any event $A \in \mathcal{F}$, the probability is non-negative: $$P(A) \ge 0$$</li>
+                <li><strong>Normalization:</strong> The probability of the sample space $\Omega$ (the sure event) is one: $$P(\Omega) = 1$$</li>
+                <li><strong>Countable Additivity:</strong> If $\{A_i\}_{i=1}^{\infty}$ is a sequence of pairwise disjoint events (i.e., $A_i \cap A_j = \emptyset$ for $i \ne j$), then the probability of their union is the sum of their individual probabilities: $$P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$$</li>
+            </ol>
+            
+            <h3>Derivation of Subadditivity Property</h3>
+            <p>The <strong>Subadditivity Property</strong> (also called Boole's inequality for finite unions) states that for any sequence of events $\{A_i\}_{i=1}^n$ (whether disjoint or not):</p>
+            $$P\left(\bigcup_{i=1}^n A_i\right) \le \sum_{i=1}^n P(A_i)$$
+            <p><strong>Derivation:</strong></p>
+            <ol>
+                <li>We can decompose the union $\bigcup_{i=1}^n A_i$ into a union of disjoint sets $B_1, B_2, \ldots, B_n$. Let $B_1 = A_1$, $B_2 = A_2 \setminus A_1$, $B_3 = A_3 \setminus (A_1 \cup A_2)$, and generally: $$B_i = A_i \setminus \left(\bigcup_{j=1}^{i-1} A_j\right)$$</li>
+                <li>By construction, the sets $B_i$ are pairwise disjoint, and their union is the same as the union of the $A_i$: $$\bigcup_{i=1}^n B_i = \bigcup_{i=1}^n A_i$$</li>
+                <li>Using Axiom 3 (Countable Additivity) on the disjoint sets $B_i$: $$P\left(\bigcup_{i=1}^n A_i\right) = P\left(\bigcup_{i=1}^n B_i\right) = \sum_{i=1}^n P(B_i)$$</li>
+                <li>Since $B_i \subseteq A_i$ (by construction, $B_i$ is a subset of $A_i$), and using the basic property that $P(B) \le P(A)$ if $B \subseteq A$: $$P(B_i) \le P(A_i)$$</li>
+                <li>Substituting this back into step 3 yields the subadditivity property: $$P\left(\bigcup_{i=1}^n A_i\right) = \sum_{i=1}^n P(B_i) \le \sum_{i=1}^n P(A_i)$$</li>
+            </ol>
+
+            <h3>Derivation of the Inclusion-Exclusion Principle (for 2 events)</h3>
+            <p>The <strong>Inclusion-Exclusion Principle</strong> states that for two events $A$ and $B$:</p>
+            $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+            <p><strong>Derivation:</strong></p>
+            <ol>
+                <li>We can express the union $A \cup B$ as the union of three pairwise disjoint sets: the part unique to $A$, the part unique to $B$, and the intersection: $$A \cup B = (A \setminus B) \cup (B \setminus A) \cup (A \cap B)$$</li>
+                <li>Using Axiom 3 (Additivity) on these disjoint sets: $$P(A \cup B) = P(A \setminus B) + P(B \setminus A) + P(A \cap B)$$</li>
+                <li>We know that $A$ can be expressed as the union of two disjoint sets: $A = (A \setminus B) \cup (A \cap B)$. By Axiom 3: $$P(A) = P(A \setminus B) + P(A \cap B) \implies P(A \setminus B) = P(A) - P(A \cap B)$$</li>
+                <li>Similarly for $B$: $$P(B) = P(B \setminus A) + P(A \cap B) \implies P(B \setminus A) = P(B) - P(A \cap B)$$</li>
+                <li>Substitute the expressions for $P(A \setminus B)$ and $P(B \setminus A)$ from steps 3 and 4 back into the main equation (step 2): $$P(A \cup B) = [P(A) - P(A \cap B)] + [P(B) - P(A \cap B)] + P(A \cap B)$$</li>
+                <li>Simplify the terms to get the final principle: $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$</li>
+            </ol>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Homework Completed by Signoretti Lorenzo Mattia 2050463</p>
+    </footer>
+</body>
+</html>
